@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Московское народное ополчение — Оборона столицы (1941–1942)</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/img/logo.png" alt="Логотип проекта" class="brand-logo">
+                <span class="brand-name">ОБОРОНА СТОЛИЦЫ</span>
+            </a>
+            <nav class="main-nav" id="main-nav">
+                <a href="index.html" class="nav-item">Оглавление</a>
+                <a href="opolchenie.html" class="nav-item active">Народное ополчение</a>
+                <a href="rubezhi.html" class="nav-item">Рубежи и дивизии</a>
+                <a href="partizany.html" class="nav-item">Партизаны</a>
+                <a href="map-archive.html" class="nav-item">Карта и архив</a>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle">МЕНЮ</button>
+        </div>
+    </header>
+
+    <main class="container main-wrapper">
+
+        <!-- Лёгкий вводный блок на тёмном фоне (Вариант Б) -->
+        <section class="page-header-clean">
+            <h1 class="page-title">Московское народное ополчение (июль — октябрь 1941)</h1>
+            <p class="intro-text">
+                4 июля 1941 года Государственный Комитет Обороны принял постановление «О добровольной мобилизации трудящихся Москвы и Московской области в дивизии народного ополчения». За первые дни в военкоматы и на предприятия столицы поступило более 300 тысяч заявлений от людей, не подлежавших первоочередному призыву по возрасту или брони.
+            </p>
+        </section>
+
+        <!-- Две волны формирования с фотографиями -->
+        <section class="contents-section">
+            <h2 class="archive-main-heading">ДВЕ ВОЛНЫ ФОРМИРОВАНИЯ ОПОЛЧЕНИЯ</h2>
+
+            <div class="toc-grid">
+                <article class="paper-article">
+                    <div class="article-badge">ИЮЛЬ 1941 ГОДА</div>
+                    <h3>Первая волна: 12 дивизий по районам Москвы</h3>
+                    <div class="article-photo-box">
+                        <img src="assets/img/pervay_volna.png" alt="Выдвижение добровольцев первой волны ополчения, июль 1941" class="article-photo">
+                        <div class="article-photo-caption">Колонна добровольцев Московского народного ополчения направляется на сборный пункт. Москва, июль 1941 г.</div>
+                    </div>
+                    <p>
+                        В течение первой недели июля в столице было сформировано 12 стрелковых дивизий народного ополчения (ДНО). Каждая дивизия комплектовалась жителями одного или нескольких соседних районов Москвы и получила соответствующее наименование (Ленинская, Кировская, Фрунзенская, Бауманская и др.).
+                    </p>
+                    <p>
+                        В строй встали рабочие автозавода им. Сталина (ЗИС), «Серпа и Молота», студенты и преподаватели МГУ, МВТУ им. Баумана, учёные Академии наук СССР. В сентябре 1941 года дивизии были переведены на штаты кадровых частей и заняли оборону на Ржевско-Вяземском рубеже.
+                    </p>
+                </article>
+
+                <article class="paper-article">
+                    <div class="article-badge">ОКТЯБРЬ 1941 ГОДА</div>
+                    <h3>Вторая волна: рабочие батальоны и 4 новые дивизии</h3>
+                    <div class="article-photo-box">
+                        <img src="assets/img/vtoray_volna.png" alt="Бойцы московского рабочего батальона, октябрь 1941" class="article-photo">
+                        <div class="article-photo-caption">Бойцы коммунистического рабочего батальона на привале перед выходом на рубеж обороны. Москва, октябрь 1941 г.</div>
+                    </div>
+                    <p>
+                        В начале октября 1941 года в ходе немецкой операции «Тайфун» значительная часть дивизий первой волны оказалась в окружении под Вязьмой. Ценой тяжёлых потерь ополченцы сковали на две недели 28 дивизий вермахта, дав Ставке время подтянуть резервы к Можайской линии.
+                    </p>
+                    <p>
+                        В критические дни середины октября в Москве за несколько суток из рабочих истребительных батальонов были сформированы ещё 4 дивизии (2-я, 3-я, 4-я и 5-я Московские стрелковые дивизии), которые прямо с марша заняли позиции на ближних подступах к столице и удержали её.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ВАРИАНТ 1: Интерактивный пульт выбора дивизии (10 ключевых дивизий) -->
+        <section class="contents-section">
+            <div class="section-bar">
+                <h2 class="section-heading">КЛЮЧЕВЫЕ ДИВИЗИИ НАРОДНОГО ОПОЛЧЕНИЯ</h2>
+                <span class="section-sub">Выберите дивизию слева, чтобы открыть её боевой путь</span>
+            </div>
+
+            <div class="division-console">
+                <div class="division-list-panel" id="division-buttons"></div>
+                <div class="division-dossier-card" id="division-dossier"></div>
+            </div>
+        </section>
+
+        <!-- Цитата-документ -->
+        <section class="quote-box">
+            <div class="quote-label">ИЗ ДОКЛАДА ШТАБА МОСКОВСКОЙ ЗОНЫ ОБОРОНЫ</div>
+            <blockquote>
+                «Дивизии Московского народного ополчения сыграли исключительную роль в срыве немецкого плана захвата Москвы. Не имея достаточной военной подготовки и тяжёлого вооружения, ополченцы проявили высочайшую стойкость в боях под Вязьмой, Ельней, Наро-Фоминском и на ближних подступах к столице».
+            </blockquote>
+            <div class="quote-source">Источник: Фонды Центрального архива Министерства обороны РФ (ЦАМО РФ)</div>
+        </section>
+
+        <div class="page-nav-bottom">
+            <a href="index.html" class="nav-page-link">← Вернуться к оглавлению</a>
+            <a href="rubezhi.html" class="nav-page-link nav-page-next">Следующий раздел: Рубежи и дивизии →</a>
+        </div>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <div class="footer-project-name">«Страницы народного подвига. Битва за Москву»</div>
+                <p>Информационно-образовательный портал, посвящённый 85-летию контрнаступления советских войск под Москвой.</p>
+                <p>Тема работы: <strong>Описание событий обороны Москвы (1941–1942 гг.)</strong></p>
+            </div>
+            <div class="footer-col">
+                <div class="footer-heading">КОМАНДА ПРОЕКТА</div>
+                <p>Группа: <strong>2ИСИП-325</strong> (Колледж Информатики и Программирования Финансового университета при Правительстве РФ)</p>
+                                <p>Создатели сайта:<br>
+                   <strong>Попков М. Д.</strong><br>
+                   <strong>Михайлов С. Е.</strong><br>
+                   <strong>Кобзарев А. В.</strong><br>
+                   <strong>Коваленко Е. Е.</strong>
+                </p>
+
+                <p>Научный руководитель: <strong>Парфенова А. В.</strong></p>
+            </div>
+            <div class="footer-col">
+                <div class="footer-heading">ИСТОЧНИКИ МАТЕРИАЛОВ</div>
+                <p>1. Портал «Память народа» (Минобороны РФ)<br>
+                   2. Архивные фонды Музея Победы<br>
+                   3. Главархив Москвы и Большая российская энциклопедия</p>
+
+                <div class="footer-logos">
+                    <div class="footer-logo-item">
+                        <img src="assets/img/logo.png" alt="Логотип портала" class="footer-logo-img">
+                        <span>Портал «Страницы народного подвига. Битва за Москву»</span>
+                    </div>
+                    <div class="footer-logo-item">
+                        <img src="assets/img/finashka.png" alt="Финансовый университет" class="footer-logo-img footer-logo-uni">
+                        <span>Финансовый Университет при Правительстве РФ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

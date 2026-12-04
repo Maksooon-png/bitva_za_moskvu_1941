@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта рубежей, архив и хроника — Оборона столицы</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/img/logo.png" alt="Логотип" class="brand-logo">
+                <span class="brand-name">ОБОРОНА СТОЛИЦЫ</span>
+            </a>
+            <nav class="main-nav" id="main-nav">
+                <a href="index.html" class="nav-item">Оглавление</a>
+                <a href="opolchenie.html" class="nav-item">Народное ополчение</a>
+                <a href="rubezhi.html" class="nav-item">Рубежи и дивизии</a>
+                <a href="partizany.html" class="nav-item">Партизаны</a>
+                <a href="map-archive.html" class="nav-item active">Карта и архив</a>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle">МЕНЮ</button>
+        </div>
+    </header>
+
+    <main class="container main-wrapper">
+
+        <section class="page-header-clean">
+            <h1 class="page-title">Интерактивная карта обороны, документы и хроника (1941–1942)</h1>
+            <p class="intro-text">
+                Изучите ключевые узлы сопротивления на ближних и дальних подступах к столице на интерактивной схеме, рассмотрите подлинные карты и документы осени–зимы 1941 года, а также прослушайте сводку Совинформбюро.
+            </p>
+        </section>
+
+        <section class="contents-section">
+            <div class="section-bar">
+                <h2 class="section-heading">ИНТЕРАКТИВНАЯ СХЕМА УЗЛОВ ОБОРОНЫ МОСКВЫ</h2>
+                <span class="section-sub">Нажмите на красный маркер на схеме, чтобы открыть сводку по рубежу</span>
+            </div>
+
+            <div class="interactive-map-grid">
+                <div class="map-canvas-box">
+                    <svg viewBox="0 0 600 480" class="defense-svg-map">
+                        <rect width="600" height="480" fill="#1b1d21"/>
+
+                        <path d="M 90 250 Q 220 265 340 245 T 540 310" fill="none" stroke="#2d4252" stroke-width="4"/>
+                        <path d="M 160 440 Q 320 410 550 430" fill="none" stroke="#2d4252" stroke-width="5"/>
+
+                        <line x1="340" y1="245" x2="250" y2="60" stroke="#484b52" stroke-width="2" stroke-dasharray="5,4"/>
+                        <line x1="340" y1="245" x2="355" y2="55" stroke="#484b52" stroke-width="2" stroke-dasharray="5,4"/>
+                        <line x1="340" y1="245" x2="110" y2="145" stroke="#484b52" stroke-width="2" stroke-dasharray="5,4"/>
+                        <line x1="340" y1="245" x2="85" y2="255" stroke="#484b52" stroke-width="2" stroke-dasharray="5,4"/>
+                        <line x1="340" y1="245" x2="145" y2="355" stroke="#484b52" stroke-width="2" stroke-dasharray="5,4"/>
+                        <line x1="340" y1="245" x2="290" y2="415" stroke="#484b52" stroke-width="2" stroke-dasharray="5,4"/>
+
+                        <path d="M 240 65 C 120 110, 75 210, 120 330 C 155 400, 230 430, 320 435" fill="none" stroke="#962222" stroke-width="3" stroke-dasharray="10,6"/>
+                        <text x="88" y="102" fill="#9a968c" font-family="Oswald, sans-serif" font-size="11">МОЖАЙСКИЙ РУБЕЖ</text>
+
+                        <circle cx="340" cy="245" r="68" fill="rgba(150, 34, 34, 0.12)" stroke="#bd2b2b" stroke-width="2"/>
+                        <text x="340" y="167" text-anchor="middle" fill="#bd2b2b" font-family="Oswald, sans-serif" font-size="11">МОСКОВСКАЯ ЗОНА ОБОРОНЫ</text>
+
+                        <circle cx="340" cy="245" r="14" fill="#962222" stroke="#efe8d8" stroke-width="2"/>
+                        <text x="362" y="250" fill="#ffffff" font-family="Oswald, sans-serif" font-size="18" font-weight="700">МОСКВА</text>
+
+                        <g class="map-node active" data-node="0" transform="translate(155, 160)">
+                            <circle r="16" class="node-pulse"/>
+                            <circle r="8" class="node-dot"/>
+                            <text x="-12" y="-14" text-anchor="end" class="node-label">ВОЛОКОЛАМСК</text>
+                        </g>
+
+                        <g class="map-node" data-node="1" transform="translate(275, 95)">
+                            <circle r="16" class="node-pulse"/>
+                            <circle r="8" class="node-dot"/>
+                            <text x="14" y="-8" class="node-label">КЛИН — ДМИТРОВ</text>
+                        </g>
+
+                        <g class="map-node" data-node="2" transform="translate(272, 195)">
+                            <circle r="16" class="node-pulse"/>
+                            <circle r="8" class="node-dot"/>
+                            <text x="-14" y="4" text-anchor="end" class="node-label">ИСТРА — КРЮКОВО</text>
+                        </g>
+
+                        <g class="map-node" data-node="3" transform="translate(125, 255)">
+                            <circle r="16" class="node-pulse"/>
+                            <circle r="8" class="node-dot"/>
+                            <text x="0" y="24" text-anchor="middle" class="node-label">МОЖАЙСК (БОРОДИНО)</text>
+                        </g>
+
+
+                        <g class="map-node" data-node="4" transform="translate(210, 325)">
+                            <circle r="16" class="node-pulse"/>
+                            <circle r="8" class="node-dot"/>
+                            <text x="-14" y="5" text-anchor="end" class="node-label">НАРО-ФОМИНСК</text>
+                        </g>
+
+                        <g class="map-node" data-node="5" transform="translate(305, 360)">
+                            <circle r="16" class="node-pulse"/>
+                            <circle r="8" class="node-dot"/>
+                            <text x="14" y="5" class="node-label">ПОДОЛЬСК — ИЛЬИНСКОЕ</text>
+                        </g>
+                    </svg>
+                    <div class="map-legend">
+                        <span><i class="legend-dot"></i> Узел обороны (кликабельно)</span>
+                        <span><i class="legend-line"></i> Линия укреплений</span>
+                    </div>
+                </div>
+
+                <div class="map-info-panel" id="map-node-detail"></div>
+            </div>
+        </section>
+        <section class="contents-section">
+            <div class="section-bar">
+                <h2 class="section-heading">ДОКУМЕНТЫ И КАРТЫ 1941 ГОДА</h2>
+                <span class="section-sub">Нажмите на документ, чтобы рассмотреть его в крупном масштабе</span>
+            </div>
+
+                       <div class="docs-grid">
+                <div class="doc-card" data-doc-src="assets/img/doc_gko.png" data-doc-title="Постановление Государственного Комитета Обороны о введении в Москве осадного положения (19 октября 1941 г.)">
+                    <img src="assets/img/doc_gko.png" alt="Постановление ГКО от 19 октября 1941" class="doc-thumb">
+                    <div class="doc-card-body">
+                        <div class="doc-meta">Постановление ГКО СССР • 19 октября 1941 г.</div>
+                        <h4>Постановление об осадном положении</h4>
+                        <p>Исторический документ ГКО о введении осадного положения в столице и прилегающих районах.</p>
+                    </div>
+                </div>
+
+                <div class="doc-card" data-doc-src="assets/img/doc_gazeta.png" data-doc-title="Газета «Вечерняя Москва» от 13 декабря 1941 г. — сообщение Совинформбюро о разгроме немецких войск под Москвой">
+                    <img src="assets/img/doc_gazeta.png" alt="Газета Вечерняя Москва 13 декабря 1941" class="doc-thumb">
+                    <div class="doc-card-body">
+                        <div class="doc-meta">Газета «Вечерняя Москва» • 13 декабря 1941 г.</div>
+                        <h4>Сводка «В последний час»</h4>
+                        <p>Выпуск центральной газеты с сообщением Совинформбюро о провале немецкого плана захвата Москвы.</p>
+                    </div>
+                </div>
+
+                <div class="doc-card" data-doc-src="assets/img/doc_karta_dec.png" data-doc-title="Карта контрнаступления советских войск под Москвой (декабрь 1941 — январь 1942 гг.)">
+                    <img src="assets/img/doc_karta_dec.png" alt="Карта контрнаступления под Москвой" class="doc-thumb">
+                    <div class="doc-card-body">
+                        <div class="doc-meta">Оперативная карта • Декабрь 1941 г.</div>
+                        <h4>Карта контрнаступления под Москвой</h4>
+                        <p>Направления ударов Западного, Калининского и Юго-Западного фронтов в декабре 1941 — январе 1942 гг.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+               <section class="contents-section">
+            <h2 class="archive-main-heading">ГОЛОС ЭПОХИ: АУДИО И КИНОХРОНИКА</h2>
+
+            <div class="toc-grid">
+                                <div class="paper-article">
+                    <div class="article-badge">Аудиозапись • 12 декабря 1941 г.</div>
+                    <h3>Сводка Совинформбюро о разгроме немцев под Москвой</h3>
+                    <p>
+                        Историческое сообщение Советского информбюро в исполнении диктора Всесоюзного радио <strong>Юрия Левитана</strong> «В последний час. Провал немецкого плана окружения и взятия Москвы».
+                    </p>
+                    <div class="media-player-box">
+                        <img src="assets/img/levitan.png" alt="Диктор Всесоюзного радио Юрий Левитан у микрофона, 1941 г." class="article-photo" style="height: 215px; object-position: center 25%; margin-bottom: 12px;">
+                        <audio controls class="custom-audio">
+                            <source src="assets/audio/levitan_1941.mp4" type="audio/mp4">
+                            Ваш браузер не поддерживает аудиоплеер.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="paper-article">
+                    <div class="article-badge">Кинохроника • 1941–1942 гг.</div>
+                    <h3>«Разгром немецких войск под Москвой»</h3>
+                    <p>
+                        Фрагмент фронтовой документальной кинохроники: строительство баррикад на улицах столицы, отправка ополчения и переход советских дивизий в контрнаступление в декабре 1941 года.
+                    </p>
+                                        <div class="media-player-box">
+                        <video controls class="custom-video">
+                            <source src="assets/video/hronika_1941.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видеоплеер.
+                        </video>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div class="page-nav-bottom">
+            <a href="partizany.html" class="nav-page-link">← Предыдущий раздел: Партизаны</a>
+            <a href="index.html" class="nav-page-link nav-page-next">Вернуться на главную (Оглавление) →</a>
+        </div>
+
+    </main>
+
+    <div class="lightbox-modal" id="doc-lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">ЗАКРЫТЬ [ESC]</button>
+            <img src="" alt="Документ" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <div class="footer-project-name">«Страницы народного подвига. Битва за Москву»</div>
+                <p>Информационно-образовательный портал, посвящённый 85-летию контрнаступления советских войск под Москвой.</p>
+                <p>Тема работы: <strong>Описание событий обороны Москвы (1941–1942 гг.)</strong></p>
+            </div>
+            <div class="footer-col">
+                <div class="footer-heading">КОМАНДА ПРОЕКТА</div>
+                <p>Группа: <strong>2ИСИП-325</strong> (Колледж Информатики и Программирования Финансового университета при Правительстве РФ)</p>
+                <p>Создатели сайта:<br>
+                   <strong>Попков М. Д.</strong><br>
+                   <strong>Михайлов С. Е.</strong><br>
+                   <strong>Кобзарев А. В.</strong><br>
+                   <strong>Коваленко Е. Е.</strong>
+                </p>
+                <p>Научный руководитель: <strong>Парфенова А. В.</strong></p>
+            </div>
+            <div class="footer-col">
+                <div class="footer-heading">ИСТОЧНИКИ МАТЕРИАЛОВ</div>
+                <p>1. Портал «Память народа» (Минобороны РФ)<br>
+                   2. Архивные фонды Музея Победы<br>
+                   3. Главархив Москвы и Большая российская энциклопедия</p>
+
+                <div class="footer-logos">
+                    <div class="footer-logo-item">
+                        <img src="assets/img/logo.png" alt="Логотип портала" class="footer-logo-img">
+                        <span>Портал «Страницы народного подвига. Битва за Москву»</span>
+                    </div>
+                    <div class="footer-logo-item">
+                        <img src="assets/img/finashka.png" alt="Финансовый университет" class="footer-logo-img footer-logo-uni">
+                        <span>Финансовый Университет при Правительстве РФ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const mapNodesData = [
+            {
+                sector: 'Северо-запад, Волоколамский укреплённый район',
+                title: 'Волоколамск и разъезд Дубосеково',
+                dates: 'Октябрь — ноябрь 1941 г.',
+                units: '316-я стрелковая дивизия И.В. Панфилова, ' +
+                       '7-я танковая бригада, ' +
+                       'кавалерийский корпус Л.М. Доватора.',
+                summary: 'На Волоколамском шоссе танковые ' +
+                         'дивизии вермахта столкнулись с глубоко ' +
+                         'эшелонированной обороной. Бойцы Панфилова ' +
+                         'и ополченцы сорвали прорыв к Москве.'
+            },
+            {
+                sector: 'Север, Клинско-Дмитровский рубеж',
+                title: 'Клин, Солнечногорск и Яхромский плацдарм',
+                dates: 'Ноябрь — декабрь 1941 г.',
+                units: '1-я ударная армия, 30-я армия, ' +
+                       '3-я Московская коммунистическая дивизия.',
+                summary: 'В конце ноября враг форсировал канал ' +
+                         'Москва — Волга у Яхромы (Перемиловская ' +
+                         'высота), но был отброшен 1-й ударной армией.'
+            },
+            {
+                sector: 'Ближние подступы, 25–40 км от Кремля',
+                title: 'Истра, Снегири и станция Крюково',
+                dates: 'Конец ноября — 8 декабря 1941 г.',
+                units: '9-я гвардейская (бывшая 78-я) стрелковая дивизия А.П. Белобородова, ' +
+                       '8-я гвардейская дивизия, ' +
+                       '1-я гвардейская танковая бригада М.Е. Катукова.',
+                summary: 'Рубеж, где вермахт подошёл ближе всего ' +
+                         'к столице. В уличных боях за деревню Крюково ' +
+                         'наступление противника было остановлено.'
+            },
+            {
+                sector: 'Запад, Можайский укреплённый район ',
+                title: 'Можайск и Бородинское поле',
+                dates: '12–18 октября 1941 г.',
+                units: '32-я Краснознамённая стрелковая дивизия ' +
+                       'полковника В.И. Полосухина.',
+                summary: 'Шесть суток воины 32-й дивизии сдерживали ' +
+                         'натиск дивизии СС «Рейх» и 10-й танковой ' +
+                         'дивизии на Бородинском поле.'
+            },
+            {
+                sector: 'Юго-запад, Наро-Фоминский рубеж',
+                title: 'Наро-Фоминск и рубеж реки Нары',
+                dates: 'Октябрь — декабрь 1941 г.',
+                units: '1-я гвардейская Московская мотострелковая ' +
+                       'дивизия, 110-я стрелковая дивизия (бывшая 4-я ДНО).',
+                summary: 'Ополченцы и мотострелки удержали восточный ' +
+                         'берег реки Нары и разгромили прорвавшуюся ' +
+                         'группировку противника у деревни Акулово.'
+            },
+            {
+                sector: 'Юг, Малоярославецкий укреплённый район',
+                title: 'Подольск и Ильинский боевой участок',
+                dates: '5–19 октября 1941 г.',
+                units: 'Сводный отряд Подольских пехотного и ' +
+                       'артиллерийского училищ (3500 курсантов), ' +
+                       '17-я дивизия народного ополчения.',
+                summary: 'Курсанты Подольских училищ две недели ' +
+                         'удерживали Ильинский рубеж, закрыв врагу ' +
+                         'дорогу по Варшавскому шоссе на Подольск.'
+            }
+        ];
+
+        const mapNodes = document.querySelectorAll('.map-node');
+        const mapDetailPanel = document.getElementById('map-node-detail');
+
+        if (mapNodes.length > 0 && mapDetailPanel) {
+            function renderMapNode(index) {
+                const node = mapNodesData[index];
+                mapDetailPanel.innerHTML =
+                    '<div class="map-sector-badge">' + node.sector + '</div>' +
+                    '<h3>' + node.title + '</h3>' +
+                    '<p><strong>Период боёв:</strong> ' + node.dates + '</p>' +
+                    '<p><strong>Соединения и ополчение:</strong> ' + node.units + '</p>' +
+                    '<p>' + node.summary + '</p>';
+            }
+
+            mapNodes.forEach(nodeEl => {
+                nodeEl.addEventListener('click', () => {
+                    mapNodes.forEach(n => n.classList.remove('active'));
+                    nodeEl.classList.add('active');
+                    renderMapNode(Number(nodeEl.getAttribute('data-node')));
+                });
+            });
+
+            renderMapNode(0);
+        }
+
+        const docCards = document.querySelectorAll('.doc-card');
+        const lightboxModal = document.getElementById('doc-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        if (docCards.length > 0 && lightboxModal) {
+            docCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    lightboxImg.src = card.getAttribute('data-doc-src');
+                    lightboxCaption.textContent = card.getAttribute('data-doc-title');
+                    lightboxModal.classList.add('open');
+                });
+            });
+
+            function closeLightbox() {
+                lightboxModal.classList.remove('open');
+            }
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+            });
+        }
+    });
+    </script>
+</body>
+</html>

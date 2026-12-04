@@ -1,0 +1,2147 @@
+:root {
+    --bg-graphite: #18191b;
+    --bg-graphite-light: #222428;
+    --bg-paper: #efe8d8;
+    --bg-paper-dark: #e3d9c3;
+    --ink-dark: #1c1a17;
+    --ink-muted: #4a453c;
+    --text-light: #e6e2d8;
+    --text-dim: #9a968c;
+    --accent-red: #962222;
+    --accent-red-bright: #bd2b2b;
+    --border-dark: #34373d;
+    --border-paper: #bfb49d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-graphite);
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text-light);
+    font-family: 'PT Sans', sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка навигации */
+.site-header {
+    background-color: var(--bg-graphite-light);
+    border-bottom: 2px solid var(--accent-red);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 92px;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-left: 10px;
+    text-decoration: none;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-red);
+    background-color: #111;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.8px;
+    word-spacing: -1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Меню навигации в одну ровную строку */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.nav-item {
+    position: relative;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 8px 8px 8px 13px;
+    transition: color 0.2s ease;
+}
+
+.nav-item::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background-color: var(--accent-red-bright);
+    transition: height 0.2s ease;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+}
+
+.nav-item:hover::before {
+    height: 16px;
+}
+
+.nav-item.active {
+    color: #ffffff;
+}
+
+.nav-item.active::before {
+    height: 18px;
+    background-color: var(--accent-red-bright);
+}
+
+.menu-toggle {
+    display: none;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+    background: var(--bg-graphite);
+    color: var(--text-light);
+    border: 1px solid var(--border-dark);
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+/* Основной контейнер */
+.main-wrapper {
+    padding-top: 28px;
+    padding-bottom: 60px;
+}
+
+/* Лист архивного дела (вводный блок на бумаге) */
+.dossier-intro {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-top: 5px solid var(--accent-red);
+    padding: 32px;
+    margin-bottom: 44px;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.page-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(26px, 3.2vw, 34px);
+    line-height: 1.22;
+    letter-spacing: 0.4px;
+    color: var(--ink-dark);
+    margin-bottom: 16px;
+}
+
+/* Вводный блок для внутренних страниц (Вариант Б — лёгкий на тёмном фоне) */
+.page-header-clean {
+    border-left: 4px solid var(--accent-red);
+    padding: 8px 0 8px 24px;
+    margin-bottom: 40px;
+}
+
+.page-header-clean .page-title {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.page-header-clean .intro-text {
+    color: var(--text-light);
+    font-size: 17px;
+    max-width: 920px;
+}
+
+.intro-text {
+    font-family: 'PT Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-dark);
+}
+
+/* Правая врезка со статистикой */
+.sidebar-box {
+    background-color: var(--bg-paper-dark);
+    border: 1px solid var(--border-paper);
+    padding: 20px;
+}
+
+.sidebar-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--accent-red);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.fact-list {
+    list-style: none;
+}
+
+.fact-list li {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border-paper);
+}
+
+.fact-list li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.fact-key {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink-dark);
+    line-height: 1.2;
+}
+
+.fact-val {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+}
+
+/* Крупный заголовок раздела Цифровой архив */
+.contents-section {
+    margin-bottom: 48px;
+}
+
+.archive-main-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 24px;
+}
+
+/* Оглавление (2 колонки, единый стиль карточек) */
+.toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.toc-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    border-left: 4px solid var(--accent-red);
+    padding: 24px;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+}
+
+.toc-card:hover {
+    border-color: var(--accent-red-bright);
+    background-color: #272a2f;
+    transform: translateY(-2px);
+}
+
+.toc-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.toc-desc {
+    font-size: 15px;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+}
+
+.toc-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #b8b2a6;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-dark);
+}
+
+/* Заголовок секции хронологии */
+.section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.section-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--text-light);
+}
+
+.section-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+}
+
+/* Интерактивная хронология на главной */
+.timeline-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.time-btn {
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    color: var(--text-light);
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.time-btn:hover {
+    border-color: var(--text-dim);
+}
+
+.time-btn.active {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border-color: var(--accent-red);
+    border-bottom: 4px solid var(--accent-red);
+}
+
+.time-date {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.time-short {
+    display: block;
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.timeline-detail {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-left: 4px solid var(--accent-red);
+    padding: 24px 28px;
+}
+
+.timeline-detail h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--accent-red);
+    margin-bottom: 8px;
+}
+
+.timeline-detail p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.timeline-source {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-muted);
+}
+
+/* Подвал */
+.site-footer {
+    background-color: #111214;
+    border-top: 2px solid var(--border-dark);
+    padding: 40px 0;
+    font-size: 14px;
+    color: var(--text-dim);
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.footer-project-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.footer-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.8px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.site-footer p {
+    margin-bottom: 8px;
+}
+
+/* Логотипы в подвале */
+.footer-logos {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-dark);
+    align-items: stretch;
+}
+
+.footer-logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 10px;
+}
+
+.footer-logo-img {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-dark);
+    background-color: #18191b;
+}
+
+.footer-logo-uni {
+    width: auto;
+    max-width: 100%;
+    height: 58px;
+    border-radius: 0;
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    object-fit: contain;
+}
+
+.footer-logo-item span {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--text-dim);
+}
+
+
+/* Внутренние страницы: статьи, таблицы, цитаты */
+.paper-article {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-top: 4px solid var(--accent-red);
+    padding: 28px;
+}
+
+.article-badge {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    background-color: var(--accent-red);
+    color: #fff;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+}
+
+.paper-article h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    text-transform: uppercase;
+    color: var(--ink-dark);
+    margin-bottom: 14px;
+}
+
+.paper-article p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.paper-article p:last-child {
+    margin-bottom: 0;
+}
+
+/* Фильтры таблицы */
+.filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background-color: var(--bg-graphite-light);
+    color: var(--text-dim);
+    border: 1px solid var(--border-dark);
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.filter-btn:hover {
+    color: #fff;
+    border-color: var(--text-dim);
+}
+
+.filter-btn.active {
+    background-color: var(--accent-red);
+    color: #fff;
+    border-color: var(--accent-red);
+}
+
+/* Архивная таблица */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border-dark);
+    background-color: var(--bg-graphite-light);
+}
+
+.archive-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.archive-table th {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    background-color: #121315;
+    color: var(--text-light);
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--accent-red);
+}
+
+.archive-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-dark);
+    color: var(--text-light);
+    vertical-align: top;
+}
+
+.archive-table tbody tr:hover {
+    background-color: #272a2f;
+}
+
+.div-name {
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Архивная цитата */
+.quote-box {
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    border-left: 4px solid var(--accent-red);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+}
+
+.quote-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--accent-red-bright);
+    margin-bottom: 10px;
+}
+
+.quote-box blockquote {
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    line-height: 1.55;
+}
+
+.quote-source {
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+/* Нижний переход между страницами */
+.page-nav-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-dark);
+}
+
+.nav-page-link {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-light);
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    padding: 12px 20px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.nav-page-link:hover {
+    border-color: var(--accent-red-bright);
+    background-color: #272a2f;
+}
+
+.nav-page-next {
+    border-right: 4px solid var(--accent-red);
+}
+
+/* Архивные фото внутри карточек */
+.article-photo-box {
+    margin: 16px 0;
+    border: 1px solid var(--border-paper);
+    background-color: var(--bg-paper-dark);
+    padding: 8px;
+}
+
+.article-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center 55%;
+    display: block;
+    filter: grayscale(100%) contrast(1.05);
+}
+
+
+.article-photo-caption {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 6px;
+    line-height: 1.35;
+    min-height: 34px;
+}
+
+
+/* ВАРИАНТ 1: Интерактивный пульт выбора дивизии */
+.division-console {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.division-list-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.div-select-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    color: var(--text-light);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.div-select-btn:hover {
+    border-color: var(--text-dim);
+    background-color: #272a2f;
+}
+
+.div-select-btn.active {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border-color: var(--accent-red);
+    border-left: 4px solid var(--accent-red);
+    font-weight: 700;
+}
+
+.div-wave-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    opacity: 0.75;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+.division-dossier-card {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-top: 4px solid var(--accent-red);
+    padding: 28px;
+}
+
+.dossier-wave-badge {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    background-color: var(--accent-red);
+    color: #fff;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+}
+
+.division-dossier-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.dossier-row {
+    margin-bottom: 14px;
+}
+
+.dossier-row:last-child {
+    margin-bottom: 0;
+}
+
+.dossier-label {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 2px;
+}
+
+.dossier-value {
+    font-size: 16px;
+    color: var(--ink-dark);
+}
+
+/* ВАРИАНТ 2: Аккордеон (раскрывающийся список) */
+.accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.acc-item {
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+}
+
+.acc-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    padding: 15px 20px;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.acc-header:hover {
+    background-color: #272a2f;
+}
+
+.acc-item.open .acc-header {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.acc-icon {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    color: var(--accent-red-bright);
+    margin-left: 12px;
+}
+
+.acc-body {
+    display: none;
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    padding: 20px 24px;
+    font-size: 15px;
+}
+
+.acc-item.open .acc-body {
+    display: block;
+}
+
+.acc-body p {
+    margin-bottom: 8px;
+}
+
+.acc-body p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .division-console {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Страница "Рубежи и дивизии": вкладки рубежей и метрики */
+.lines-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.line-tab-btn {
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    color: var(--text-light);
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 16px 18px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.line-tab-btn:hover {
+    border-color: var(--text-dim);
+}
+
+.line-tab-btn.active {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border-color: var(--accent-red);
+    border-bottom: 4px solid var(--accent-red);
+}
+
+.line-detail-card {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-left: 4px solid var(--accent-red);
+    padding: 28px 32px;
+}
+
+.line-meta-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 10px;
+}
+
+.line-detail-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.line-detail-card p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.line-detail-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Сетка инженерных показателей */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.metric-box {
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    border-top: 3px solid var(--accent-red);
+    padding: 22px 20px;
+}
+
+.metric-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.metric-text {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+    .lines-tabs {
+        grid-template-columns: 1fr;
+    }
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Двухколоночная сетка внутри карточки рубежа обороны (текст + схема) */
+.line-content-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.line-map-col {
+    background-color: var(--bg-paper-dark);
+    border: 1px solid var(--border-paper);
+    padding: 10px;
+}
+
+.line-scheme-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border-paper);
+}
+
+
+.line-scheme-caption {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 8px;
+    line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+    .line-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ВАРИАНТ 1: Чистое фото без двойной рамки, выровненное по высоте */
+.hero-direct-photo {
+    margin-top: 18px;
+}
+
+.hero-direct-photo img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+    border: 1px solid var(--ink-dark);
+}
+
+.hero-direct-caption {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 6px;
+}
+
+/* ВАРИАНТ 2: Тёмный баннер с фото Кремля на фоне */
+.dossier-banner-dark {
+    position: relative;
+    background: linear-gradient(90deg, rgba(20, 21, 24, 0.94) 0%, rgba(20, 21, 24, 0.82) 55%, rgba(20, 21, 24, 0.72) 100%),
+                url('../assets/img/hero_moskva.png') center 10% / cover no-repeat;
+    border: 1px solid var(--border-dark);
+border-top: 1px solid var(--border-dark);
+    padding: 36px;
+    margin-bottom: 44px;
+    color: var(--text-light);
+}
+
+.dossier-banner-dark .page-title {
+    color: #ffffff;
+}
+
+.dossier-banner-dark .intro-text {
+    color: #e6e2d8;
+}
+
+.dossier-banner-dark .sidebar-box {
+    background-color: rgba(24, 25, 27, 0.88);
+    border: 1px solid var(--border-dark);
+}
+
+.dossier-banner-dark .sidebar-label {
+    color: var(--accent-red-bright);
+    border-bottom-color: var(--border-dark);
+}
+
+.dossier-banner-dark .fact-list li {
+    border-bottom-color: var(--border-dark);
+}
+
+.dossier-banner-dark .fact-key {
+    color: #ffffff;
+}
+
+.dossier-banner-dark .fact-val {
+    color: var(--text-dim);
+}
+
+/* ВАРИАНТ 3: Фото справа во всю высоту, 4 цифры в ряд снизу */
+.intro-split-top {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.intro-split-photo {
+    display: flex;
+    flex-direction: column;
+}
+
+.intro-split-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+    border: 1px solid var(--ink-dark);
+}
+
+.stats-row-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-row-item {
+    background-color: var(--bg-paper-dark);
+    border: 1px solid var(--border-paper);
+    border-left: 3px solid var(--accent-red);
+    padding: 14px 16px;
+}
+
+@media (max-width: 900px) {
+    .intro-split-top {
+        grid-template-columns: 1fr;
+    }
+    .stats-row-bottom {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Карточки героев партизанского движения (partizany.html) */
+.heroes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.hero-card {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-left: 4px solid var(--accent-red);
+    padding: 24px 26px;
+}
+
+.hero-role {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 6px;
+}
+
+.hero-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    text-transform: uppercase;
+    color: var(--ink-dark);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.hero-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-dark);
+}
+
+@media (max-width: 900px) {
+    .heroes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === СТРАНИЦА ПАРТИЗАНЫ: Формат 1 (Схема тыла врага) === */
+.partisan-ops-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.ops-map-box {
+    background-color: #141518;
+    border: 1px solid var(--border-dark);
+    padding: 14px;
+}
+
+.ops-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border-dark);
+}
+
+.ops-target {
+    cursor: pointer;
+}
+
+.ops-target-ring {
+    fill: rgba(189, 43, 43, 0.22);
+    stroke: #962222;
+    stroke-width: 1.5;
+    transition: all 0.2s;
+}
+
+.ops-target-core {
+    fill: #962222;
+    stroke: #efe8d8;
+    stroke-width: 2;
+    transition: all 0.2s;
+}
+
+.ops-target-text {
+    fill: #d8d3c8;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.ops-target:hover .ops-target-core,
+.ops-target.active .ops-target-core {
+    fill: #e03535;
+}
+
+.ops-target:hover .ops-target-ring,
+.ops-target.active .ops-target-ring {
+    fill: rgba(224, 53, 53, 0.45);
+    stroke: #ffffff;
+}
+
+.ops-target.active .ops-target-text {
+    fill: #ffffff;
+    font-weight: 700;
+}
+
+.ops-report-card {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-top: 5px solid var(--accent-red);
+    padding: 28px;
+}
+
+.report-stamp {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border: 1px solid var(--accent-red);
+    color: var(--accent-red);
+    padding: 2px 10px;
+    margin-bottom: 12px;
+}
+
+.ops-report-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.ops-report-card p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* === СТРАНИЦА ПАРТИЗАНЫ: Формат 2 (Тактический выбор командира) === */
+.tactical-box {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-top: 5px solid var(--accent-red);
+    padding: 30px;
+}
+
+.tactical-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.tactical-step-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.tac-step-btn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    background-color: var(--bg-paper-dark);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+.tac-step-btn.active {
+    background-color: var(--accent-red);
+    color: #ffffff;
+    border-color: var(--accent-red);
+}
+
+.tactical-situation {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.tactical-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.tac-option-btn {
+    background-color: var(--bg-paper-dark);
+    border: 1px solid var(--border-paper);
+    border-left: 4px solid var(--ink-muted);
+    padding: 16px;
+    text-align: left;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink-dark);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tac-option-btn:hover {
+    border-left-color: var(--accent-red);
+    background-color: #dcd0b6;
+}
+
+.tac-option-btn.selected {
+    border-color: var(--accent-red);
+    border-left-width: 5px;
+    background-color: #dfd3b8;
+    font-weight: 700;
+}
+
+.tactical-result {
+    background-color: var(--bg-graphite-light);
+    color: var(--text-light);
+    border-left: 4px solid var(--accent-red);
+    padding: 20px 24px;
+    display: none;
+}
+
+.tactical-result.visible {
+    display: block;
+}
+
+.tactical-result-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--accent-red-bright);
+    margin-bottom: 8px;
+}
+
+/* === ГАЛЕРЕЯ ГЕРОЕВ ПОДПОЛЬЯ === */
+.dossier-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.secret-file-card {
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    border-left: 4px solid var(--accent-red);
+}
+
+.secret-file-header {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.secret-file-header:hover {
+    background-color: #272a2f;
+}
+
+.file-code {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--accent-red-bright);
+    margin-bottom: 4px;
+}
+
+.file-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 21px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.file-toggle-badge {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border: 1px solid var(--border-dark);
+    padding: 6px 14px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+}
+
+.secret-file-card.open .file-toggle-badge {
+    background-color: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #ffffff;
+}
+
+.secret-file-body {
+    display: none;
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    padding: 22px;
+    border-top: 1px solid var(--border-paper);
+}
+
+.secret-file-card.open .secret-file-body {
+    display: grid;
+    grid-template-columns: 135px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.hero-portrait-frame {
+    border: 1px solid var(--border-paper);
+    background-color: var(--bg-paper-dark);
+    padding: 4px;
+}
+
+.hero-portrait-frame img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: grayscale(100%) contrast(1.08);
+}
+
+.hero-bio-text p {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 8px;
+}
+
+.hero-bio-text p:last-child {
+    margin-bottom: 0;
+}
+
+
+@media (max-width: 900px) {
+    .partisan-ops-grid,
+    .tactical-options,
+    .dossier-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .secret-file-card.open .secret-file-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Компактные карточки героев (портрет слева целиком + текст справа) */
+.heroes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.hero-card {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-left: 4px solid var(--accent-red);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.hero-card-photo {
+    width: 125px;
+    height: 165px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    border: 1px solid var(--border-paper);
+    background-color: var(--bg-paper-dark);
+    filter: grayscale(100%) contrast(1.06);
+}
+
+.hero-role {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 4px;
+}
+
+.hero-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--ink-dark);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.hero-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-dark);
+}
+/* === СТРАНИЦА "КАРТА И АРХИВ" === */
+.interactive-map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.map-canvas-box {
+    background-color: #141518;
+    border: 1px solid var(--border-dark);
+    padding: 14px;
+}
+
+.defense-svg-map {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border-dark);
+}
+
+.map-node {
+    cursor: pointer;
+}
+
+.node-pulse {
+    fill: rgba(189, 43, 43, 0.25);
+}
+
+.node-dot {
+    fill: #962222;
+    stroke: #efe8d8;
+    stroke-width: 2;
+}
+
+.node-label {
+    fill: #d8d3c8;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.map-node:hover .node-dot,
+.map-node.active .node-dot {
+    fill: #e03535;
+}
+
+.map-node.active .node-label {
+    fill: #ffffff;
+    font-weight: 700;
+}
+
+.map-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #bd2b2b;
+    margin-right: 6px;
+}
+
+.legend-line {
+    display: inline-block;
+    width: 18px;
+    height: 3px;
+    background-color: #962222;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.map-info-panel {
+    background-color: var(--bg-paper);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-paper);
+    border-top: 5px solid var(--accent-red);
+    padding: 28px;
+}
+
+.map-sector-badge {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background-color: var(--accent-red);
+    color: #fff;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+}
+
+.map-info-panel h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-paper);
+}
+
+.map-info-panel p {
+    font-size: 15px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* Галерея архивных документов */
+.docs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.doc-card {
+    background-color: var(--bg-graphite-light);
+    border: 1px solid var(--border-dark);
+    border-bottom: 3px solid var(--accent-red);
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.2s;
+}
+
+.doc-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-red-bright);
+}
+
+.doc-thumb {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    display: block;
+    background-color: #e3d9c3;
+    padding: 8px;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+
+.doc-card-body {
+    padding: 18px;
+}
+
+.doc-meta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    color: var(--accent-red-bright);
+    margin-bottom: 6px;
+}
+
+.doc-card-body h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 19px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.doc-card-body p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.45;
+}
+
+/* Аудио и видео плееры */
+.media-player-box {
+    margin-top: 16px;
+    padding: 14px;
+    background-color: var(--bg-paper-dark);
+    border: 1px solid var(--border-paper);
+}
+
+.custom-audio {
+    width: 100%;
+    display: block;
+}
+
+.custom-video {
+    width: 100%;
+    max-height: 250px;
+    background-color: #000;
+    display: block;
+}
+
+.media-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+}
+
+/* Модальное окно (Лайтбокс) */
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(12, 13, 15, 0.92);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lightbox-modal.open {
+    display: flex;
+}
+
+.lightbox-content {
+    max-width: 880px;
+    width: 100%;
+    text-align: center;
+}
+
+.lightbox-close {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    background-color: var(--accent-red);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    border: 2px solid var(--border-paper);
+    background-color: #efe8d8;
+}
+
+.lightbox-caption {
+    font-size: 15px;
+    color: #ffffff;
+    margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+    .interactive-map-grid,
+    .docs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Выравнивание карточек аудио и видео по одной линии */
+.paper-article {
+    display: flex;
+    flex-direction: column;
+}
+
+.media-player-box {
+    margin-top: auto;
+    padding: 14px;
+    background-color: var(--bg-paper-dark);
+    border: 1px solid var(--border-paper);
+}
+
+.custom-video {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background-color: #000;
+    display: block;
+}
+/* Единый стиль надзаголовков без плашек и косых черт */
+.map-sector-badge,
+.paper-article .article-badge {
+    display: block;
+    background: none;
+    color: var(--accent-red);
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 0;
+    margin-bottom: 6px;
+}
+
+.doc-meta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--accent-red-bright);
+    margin-bottom: 6px;
+}
+/* === КНОПКА В ШАПКЕ И ПАНЕЛЬ ДЛЯ СЛАБОВИДЯЩИХ (ГОСТ) === */
+.header-inner {
+    gap: 8px;
+}
+
+.nav-item {
+    font-size: 13px;
+    padding: 8px 6px 8px 11px;
+}
+
+.a11y-open-btn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background-color: var(--bg-graphite);
+    color: var(--text-light);
+    border: 1px solid var(--border-dark);
+    padding: 7px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.a11y-open-btn:hover {
+    border-color: var(--accent-red-bright);
+    background-color: var(--accent-red);
+    color: #ffffff;
+}
+
+/* Верхняя чёрная панель управления (скрыта в обычном режиме) */
+.a11y-toolbar {
+    display: none;
+    background-color: #0b0c0e;
+    border-bottom: 2px solid #ffffff;
+    color: #ffffff;
+    padding: 10px 0;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 14px;
+}
+
+body.a11y-active .a11y-toolbar {
+    display: block;
+}
+
+body.a11y-active .a11y-open-btn {
+    display: none;
+}
+
+.a11y-toolbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.a11y-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.a11y-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #cccccc;
+    margin-right: 4px;
+}
+
+.a11y-btn {
+    background-color: #1c1e22;
+    color: #ffffff;
+    border: 1px solid #777777;
+    padding: 4px 10px;
+    font-family: 'PT Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.a11y-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.a11y-btn-scheme-bw { background: #ffffff; color: #000000; }
+.a11y-btn-scheme-wb { background: #000000; color: #ffffff; }
+.a11y-btn-scheme-blue { background: #9dd1ff; color: #063462; }
+
+/* Размеры шрифта в режиме слабовидящих */
+body.a11y-font-md { font-size: 19px; }
+body.a11y-font-md p,
+body.a11y-font-md li,
+body.a11y-font-md td { font-size: 19px !important; line-height: 1.7 !important; }
+
+body.a11y-font-lg { font-size: 22px; }
+body.a11y-font-lg p,
+body.a11y-font-lg li,
+body.a11y-font-lg td { font-size: 22px !important; line-height: 1.8 !important; }
+body.a11y-font-lg h1 { font-size: 38px !important; }
+body.a11y-font-lg h2 { font-size: 30px !important; }
+body.a11y-font-lg h3 { font-size: 25px !important; }
+
+/* Цветовая схема 1: Ч/Б (Чёрным по белому) */
+body.a11y-scheme-bw,
+body.a11y-scheme-bw .site-header,
+body.a11y-scheme-bw .dossier-intro,
+body.a11y-scheme-bw .dossier-banner-dark,
+body.a11y-scheme-bw .sidebar-box,
+body.a11y-scheme-bw .toc-card,
+body.a11y-scheme-bw .paper-article,
+body.a11y-scheme-bw .line-detail-card,
+body.a11y-scheme-bw .line-tab-btn,
+body.a11y-scheme-bw .time-btn,
+body.a11y-scheme-bw .timeline-detail,
+body.a11y-scheme-bw .metric-box,
+body.a11y-scheme-bw .hero-card,
+body.a11y-scheme-bw .div-select-btn,
+body.a11y-scheme-bw .division-dossier-card,
+body.a11y-scheme-bw .map-info-panel,
+body.a11y-scheme-bw .doc-card,
+body.a11y-scheme-bw .site-footer,
+body.a11y-scheme-bw .nav-page-link {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+body.a11y-scheme-bw * {
+    color: #000000 !important;
+}
+
+body.a11y-scheme-bw .a11y-toolbar,
+body.a11y-scheme-bw .a11y-toolbar * {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Цветовая схема 2: Б/Ч (Белым по чёрному) */
+body.a11y-scheme-wb,
+body.a11y-scheme-wb .site-header,
+body.a11y-scheme-wb .dossier-intro,
+body.a11y-scheme-wb .dossier-banner-dark,
+body.a11y-scheme-wb .sidebar-box,
+body.a11y-scheme-wb .toc-card,
+body.a11y-scheme-wb .paper-article,
+body.a11y-scheme-wb .line-detail-card,
+body.a11y-scheme-wb .line-tab-btn,
+body.a11y-scheme-wb .time-btn,
+body.a11y-scheme-wb .timeline-detail,
+body.a11y-scheme-wb .metric-box,
+body.a11y-scheme-wb .hero-card,
+body.a11y-scheme-wb .div-select-btn,
+body.a11y-scheme-wb .division-dossier-card,
+body.a11y-scheme-wb .map-info-panel,
+body.a11y-scheme-wb .doc-card,
+body.a11y-scheme-wb .site-footer,
+body.a11y-scheme-wb .nav-page-link {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+body.a11y-scheme-wb * {
+    color: #ffffff !important;
+}
+
+/* Цветовая схема 3: Синяя (Тёмно-синим по голубому) */
+body.a11y-scheme-blue,
+body.a11y-scheme-blue .site-header,
+body.a11y-scheme-blue .dossier-intro,
+body.a11y-scheme-blue .dossier-banner-dark,
+body.a11y-scheme-blue .sidebar-box,
+body.a11y-scheme-blue .toc-card,
+body.a11y-scheme-blue .paper-article,
+body.a11y-scheme-blue .line-detail-card,
+body.a11y-scheme-blue .line-tab-btn,
+body.a11y-scheme-blue .time-btn,
+body.a11y-scheme-blue .timeline-detail,
+body.a11y-scheme-blue .metric-box,
+body.a11y-scheme-blue .hero-card,
+body.a11y-scheme-blue .div-select-btn,
+body.a11y-scheme-blue .division-dossier-card,
+body.a11y-scheme-blue .map-info-panel,
+body.a11y-scheme-blue .doc-card,
+body.a11y-scheme-blue .site-footer,
+body.a11y-scheme-blue .nav-page-link {
+    background: #9dd1ff !important;
+    background-image: none !important;
+    color: #063462 !important;
+    border-color: #063462 !important;
+}
+
+body.a11y-scheme-blue * {
+    color: #063462 !important;
+}
+
+body.a11y-scheme-blue .a11y-toolbar,
+body.a11y-scheme-blue .a11y-toolbar * {
+    background-color: #063462 !important;
+    color: #9dd1ff !important;
+}
+
+/* Скрытие фотографий (кроме логотипов) */
+body.a11y-hide-images img:not(.brand-logo):not(.footer-logo-img),
+body.a11y-hide-images .article-photo-box,
+body.a11y-hide-images .line-map-col,
+body.a11y-hide-images svg {
+    display: none !important;
+}
+/* Делаем белый логотип Финуниверситета чёрным на светлых схемах (Ч/Б и Синяя) */
+body.a11y-scheme-bw .footer-logo-uni,
+body.a11y-scheme-blue .footer-logo-uni {
+    filter: invert(1) contrast(1.2);
+}
+/* Исправление фона блока цитаты и рамок в режимах Ч/Б и Синяя */
+body.a11y-scheme-bw .quote-box,
+body.a11y-scheme-bw .media-player-box,
+body.a11y-scheme-bw .article-photo-box,
+body.a11y-scheme-bw .line-map-col {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+body.a11y-scheme-blue .quote-box,
+body.a11y-scheme-blue .media-player-box,
+body.a11y-scheme-blue .article-photo-box,
+body.a11y-scheme-blue .line-map-col {
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+    border-color: #063462 !important;
+}
+/* 1. Перекрашиваем контейнер карты в схемах Ч/Б и Синяя */
+body.a11y-scheme-bw .map-canvas-box {
+    background-color: #ffffff !important;
+    border-color: #000000 !important;
+}
+
+body.a11y-scheme-blue .map-canvas-box {
+    background-color: #9dd1ff !important;
+    border-color: #063462 !important;
+}
+
+/* 2. При скрытии фото полностью убираем блок карты и растягиваем текст на всю ширину */
+body.a11y-hide-images .map-canvas-box {
+    display: none !important;
+}
+
+body.a11y-hide-images .interactive-map-grid,
+body.a11y-hide-images .line-content-grid,
+body.a11y-hide-images .hero-card {
+    grid-template-columns: 1fr !important;
+}
+/* Чёткий контраст кнопок верхней панели во всех цветовых схемах */
+body.a11y-scheme-wb .a11y-btn.active,
+body.a11y-scheme-wb .a11y-btn-scheme-bw {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+body.a11y-scheme-wb .a11y-btn-scheme-blue {
+    background-color: #9dd1ff !important;
+    color: #063462 !important;
+}
+
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .main-nav {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 84px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-graphite-light);
+        border-bottom: 1px solid var(--border-dark);
+        padding: 12px 20px;
+        z-index: 50;
+    }
+    .main-nav.open {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+}
+
+@media (max-width: 900px) {
+    .intro-grid, .toc-grid, .footer-inner {
+        grid-template-columns: 1fr;
+    }
+    .timeline-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Партизанские отряды Подмосковья</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/img/logo.png" alt="Логотип" class="brand-logo">
+                <span class="brand-name">ОБОРОНА СТОЛИЦЫ</span>
+            </a>
+            <nav class="main-nav" id="main-nav">
+                <a href="index.html" class="nav-item">Оглавление</a>
+                <a href="opolchenie.html" class="nav-item">Народное ополчение</a>
+                <a href="rubezhi.html" class="nav-item">Рубежи и дивизии</a>
+                <a href="partizany.html" class="nav-item active">Партизаны</a>
+                <a href="map-archive.html" class="nav-item">Карта и архив</a>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle">МЕНЮ</button>
+        </div>
+    </header>
+
+    <main class="container main-wrapper">
+
+        <section class="page-header-clean">
+            <h1 class="page-title">Партизанские отряды Московской области (1941–1942)</h1>
+            <p class="intro-text">
+                Осенью 1941 года враг полностью или частично оккупировал 27 районов Московской области. В тылу группы армий «Центр» развернулась организованная партизанская война: в лесах Подмосковья действовал 41 партизанский отряд и 377 диверсионных групп общей численностью свыше 15 000 бойцов.
+            </p>
+        </section>
+
+        <section class="contents-section">
+            <div class="section-bar">
+                <h2 class="section-heading">ЗАДАЧИ И ДЕЙСТВИЯ ПАРТИЗАН В ТЫЛУ ВРАГА</h2>
+                <span class="section-sub">Выберите направление боевой работы</span>
+            </div>
+
+            <div class="lines-tabs" id="partisan-tabs">
+                <button class="line-tab-btn partisan-tab-btn active" data-ptab="0">1. Разведка для фронта</button>
+                <button class="line-tab-btn partisan-tab-btn" data-ptab="1">2. Диверсии на коммуникациях</button>
+                <button class="line-tab-btn partisan-tab-btn" data-ptab="2">3. Помощь войскам и жителям</button>
+            </div>
+
+            <div class="line-detail-card" id="partisan-detail"></div>
+        </section>
+
+        <section class="contents-section">
+            <h2 class="archive-main-heading">БОЕВОЙ СЧЁТ ПАРТИЗАН ПОДМОСКОВЬЯ</h2>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-number">41 отряд</div>
+                    <div class="metric-text">и 377 диверсионных групп действовали в оккупированных районах области</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">17 000+</div>
+                    <div class="metric-text">солдат и офицеров противника выведено из строя за время битвы за Москву</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">35</div>
+                    <div class="metric-text">железнодорожных и шоссейных мостов взорвано на путях подвоза вермахта</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">130+ км</div>
+                    <div class="metric-text">телеграфно-телефонных линий связи противника уничтожено в тылу</div>
+                </div>
+            </div>
+        </section>
+        <section class="contents-section">
+            <h2 class="archive-main-heading">ГЕРОИ ПОДПОЛЬЯ И ПАРТИЗАНСКИХ ОТРЯДОВ</h2>
+
+            <div class="heroes-grid">
+                <article class="hero-card">
+                    <img src="assets/img/zoya.png" alt="Зоя Космодемьянская" class="hero-card-photo">
+                    <div>
+                        <div class="hero-role">Герой Советского Союза • Рузский район</div>
+                        <h3>Зоя Космодемьянская</h3>
+                        <p>
+                            Разведчица-диверсант части № 9903 штаба Западного фронта. В ноябре 1941 года выполняла задание в районе деревни Петрищево. Схвачена врагом, после жестоких пыток не выдала товарищей. Первая женщина — Герой Советского Союза в годы ВОВ.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="hero-card">
+                    <img src="assets/img/kuzin.png" alt="Илья Кузин" class="hero-card-photo">
+                    <div>
+                        <div class="hero-role">Герой Советского Союза • Волоколамский район</div>
+                        <h3>Илья Кузин</h3>
+                        <p>
+                            Секретарь подпольного райкома комсомола, политрук. Провёл серию налётов на вражеские гарнизоны, уничтожил крупные склады боеприпасов и горючего на Волоколамском направлении. Удостоен звания Героя Советского Союза.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="hero-card">
+                    <img src="assets/img/solncev.png" alt="Сергей Солнцев" class="hero-card-photo">
+                    <div>
+                        <div class="hero-role">Герой Советского Союза • Рузский район</div>
+                        <h3>Сергей Солнцев</h3>
+                        <p>
+                            Комиссар и начальник разведки Рузского партизанского отряда. Передавал штабу фронта данные о расположении частей вермахта. Попав в плен тяжелораненым, погиб под пытками, не сказав ни слова. Герой Советского Союза (посмертно).
+                        </p>
+                    </div>
+                </article>
+
+                <article class="hero-card">
+                    <img src="assets/img/guryanov.png" alt="Михаил Гурьянов" class="hero-card-photo">
+                    <div>
+                        <div class="hero-role">Герой Советского Союза • Угодский Завод</div>
+                        <h3>Михаил Гурьянов</h3>
+                        <p>
+                            Комиссар объединённого партизанского отряда на южных подступах к Москве. Участвовал в разгроме штаба 12-го армейского корпуса вермахта в селе Угодский Завод в ноябре 1941 года. Погиб в плену, Герой Советского Союза (посмертно).
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <div class="page-nav-bottom">
+            <a href="rubezhi.html" class="nav-page-link">← Предыдущий раздел: Рубежи и дивизии</a>
+            <a href="map-archive.html" class="nav-page-link nav-page-next">Следующий раздел: Карта и архив →</a>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <div class="footer-project-name">«Страницы народного подвига. Битва за Москву»</div>
+                <p>Информационно-образовательный портал, посвящённый 85-летию контрнаступления советских войск под Москвой.</p>
+                <p>Тема работы: <strong>Описание событий обороны Москвы (1941–1942 гг.)</strong></p>
+            </div>
+            <div class="footer-col">
+                <div class="footer-heading">КОМАНДА ПРОЕКТА</div>
+                <p>Группа: <strong>2ИСИП-325</strong> (Колледж Информатики и Программирования Финансового университета при Правительстве РФ)</p>
+                <p>Создатели сайта:<br>
+                   <strong>Попков М. Д.</strong><br>
+                   <strong>Михайлов С. Е.</strong><br>
+                   <strong>Кобзарев А. В.</strong><br>
+                   <strong>Коваленко Е. Е.</strong>
+                </p>
+                <p>Научный руководитель: <strong>Парфенова А. В.</strong></p>
+            </div>
+            <div class="footer-col">
+                <div class="footer-heading">ИСТОЧНИКИ МАТЕРИАЛОВ</div>
+                <p>1. Портал «Память народа» (Минобороны РФ)<br>
+                   2. Архивные фонды Музея Победы<br>
+                   3. Главархив Москвы и Большая российская энциклопедия</p>
+
+                <div class="footer-logos">
+                    <div class="footer-logo-item">
+                        <img src="assets/img/logo.png" alt="Логотип портала" class="footer-logo-img">
+                        <span>Портал «Страницы народного подвига. Битва за Москву»</span>
+                    </div>
+                    <div class="footer-logo-item">
+                        <img src="assets/img/finashka.png" alt="Финансовый университет" class="footer-logo-img footer-logo-uni">
+                        <span>Финансовый Университет при Правительстве РФ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+        <script src="js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const partisanTabsData = [
+            {
+                tag: 'Разведывательная сеть Западного фронта',
+                title: 'Непрерывная разведка перемещений и штабов вермахта',
+                image: 'assets/img/partizan_1.png',
+                caption: 'Партизаны-разведчики в заснеженном подмосковном лесу в дозоре, 1941 г.',
+                desc1: 'Партизанские связные и разведгруппы ' +
+                       'регулярно переходили линию фронта и ' +
+                       'передавали по рации в штаб Западного фронта ' +
+                       'координаты вражеских аэродромов, танковых ' +
+                       'колонн, складов и штабов дивизий.',
+                desc2: 'Благодаря разведданным партизан советская ' +
+                       'авиация и артиллерия наносили точечные ' +
+                       'удары по скоплениям войск вермахта перед ' +
+                       'контрнаступлением 5 декабря 1941 года.'
+            },
+            {
+                tag: 'Рельсовая и дорожная война в Подмосковье',
+                title: 'Удары по дорогам подвоза, мостам и линиям связи',
+                image: 'assets/img/partizan_2.png',
+                caption: 'Подрывники минируют заснеженное железнодорожное полотно, 1941 г.',
+                desc1: 'В условиях суровой зимы немецкая армия ' +
+                       'зависела от подвоза топлива и снарядов по ' +
+                       'шоссейным и железным дорогам. Партизаны ' +
+                       'минировали трассы, взрывали мосты и ' +
+                       'пускали под откос воинские эшелоны.',
+                desc2: 'Нарушение телеграфно-телефонной связи ' +
+                       'вынуждало немецкие штабы переходить на ' +
+                       'радиопереговоры, которые перехватывались ' +
+                       'советской радиоразведкой.'
+            },
+            {
+                tag: 'Взаимодействие с армией и защита жителей',
+                title: 'Проводка частей в тыл врага и спасение жителей',
+                image: 'assets/img/partizan_3.png',
+                caption: 'Лыжный отряд в белых маскхалатах идёт лесными просеками, декабрь 1941 г.',
+                desc1: 'С началом контрнаступления партизаны ' +
+                       'выступали проводниками для советских ' +
+                       'лыжных батальонов и кавалерийских корпусов ' +
+                       'генералов Л.М. Доватора и П.А. Белова, ' +
+                       'выводя их лесными тропами в тыл врага.',
+                desc2: 'Отряды также спасали от угона в Германию ' +
+                       'мирных жителей и не давали карателям ' +
+                       'сжигать подмосковные деревни при отступлении.'
+            }
+        ];
+
+        const pTabs = document.querySelectorAll('.partisan-tab-btn');
+        const pDetailEl = document.getElementById('partisan-detail');
+
+        if (pTabs.length > 0 && pDetailEl) {
+            function renderPartisanTab(index) {
+                const item = partisanTabsData[index];
+                pDetailEl.innerHTML =
+                    '<div class="line-content-grid">' +
+                        '<div class="line-text-col">' +
+                            '<div class="line-meta-row">' +
+                                '<span>' + item.tag + '</span>' +
+                            '</div>' +
+                            '<h3>' + item.title + '</h3>' +
+                            '<p>' + item.desc1 + '</p>' +
+                            '<p>' + item.desc2 + '</p>' +
+                        '</div>' +
+                        '<div class="line-map-col">' +
+                            '<img src="' + item.image + '" alt="' + item.title + '" class="line-scheme-img">' +
+                            '<div class="line-scheme-caption">' + item.caption + '</div>' +
+                        '</div>' +
+                    '</div>';
+            }
+
+            pTabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pTabs.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderPartisanTab(Number(btn.getAttribute('data-ptab')));
+                });
+            });
+
+            renderPartisanTab(0);
+        }
+    });
+    </script>
+</body>
+</html>
+
